@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DANC.DJ — Book the Beat</title>
+<meta name="description" content="DANC.DJ — Book the Beat. Where the world's dance and DJ talent come together.">
+<link rel="canonical" href="https://dancdj.com/">
+<meta name="theme-color" content="#17110b">
+
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://dancdj.com/">
+<meta property="og:title" content="DANC.DJ — Book the Beat">
+<meta property="og:description" content="Where the world&rsquo;s dance and DJ talent come together.">
+<meta property="og:image" content="https://dancdj.com/assets/danc-plaque.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="DANC.DJ — Book the Beat">
+<meta name="twitter:description" content="Where the world&rsquo;s dance and DJ talent come together.">
+<meta name="twitter:image" content="https://dancdj.com/assets/danc-plaque.jpg">
+
+<link rel="icon" href="assets/danc-plaque.jpg">
+<link rel="apple-touch-icon" href="assets/danc-plaque.jpg">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600&family=Hanken+Grotesk:wght@400;500&display=swap">
+
+<style>
+  :root {
+    /* Palette lifted from the plaque: dark walnut, inlaid gold, teal labyrinth. */
+    --night:     #17110b;
+    --night-2:   #100c07;
+    --walnut:    #2a1c11;
+    --gold:      #c9a961;
+    --gold-lift: #d9bd7e;
+    --teal:      #3fb8ac;
+    --cream:     #ece3d4;
+    --cream-dim: #b3a389;
+    --line:      rgba(201,169,97,.18);
+
+    --display: "Jost", "Futura", ui-sans-serif, system-ui, "Segoe UI", sans-serif;
+    --sans: "Hanken Grotesk", ui-sans-serif, system-ui, -apple-system,
+            "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  }
+
+  * { box-sizing: border-box; }
+  html, body { height: 100%; }
+
+  body {
+    margin: 0;
+    background: var(--night);
+    color: var(--cream);
+    font-family: var(--sans);
+    font-size: 16px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    display: flex;
+    flex-direction: column;
+    min-height: 100svh;
+  }
+
+  /* Warm spill of light behind the plaque, as if it were spotlit on a wall. */
+  main {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 2.5rem 1.5rem 3rem;
+    background:
+      radial-gradient(38rem 30rem at 50% 34%, rgba(201,169,97,.13), transparent 68%),
+      radial-gradient(28rem 22rem at 50% 30%, rgba(63,184,172,.07), transparent 70%);
+  }
+
+  /* — Coming soon pill — */
+  .pill {
+    display: inline-flex;
+    align-items: center;
+    gap: .55rem;
+    font-family: var(--display);
+    font-size: .7rem;
+    font-weight: 500;
+    letter-spacing: .18em;
+    text-transform: uppercase;
+    color: var(--gold-lift);
+    background: rgba(201,169,97,.09);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: .45rem 1.05rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .pill::before {
+    content: "";
+    width: .4rem;
+    height: .4rem;
+    border-radius: 50%;
+    background: var(--teal);
+    box-shadow: 0 0 8px rgba(63,184,172,.9);
+    flex: none;
+  }
+
+  /* — The plaque, masked to its own circle — */
+  .plaque {
+    width: min(21rem, 74vw, 32svh);
+    aspect-ratio: 1;
+    height: auto;
+    border-radius: 50%;
+    object-fit: cover;
+    margin-bottom: 1.75rem;
+    box-shadow:
+      0 0 0 1px rgba(201,169,97,.28),
+      0 26px 60px rgba(0,0,0,.62),
+      0 0 90px rgba(201,169,97,.10);
+  }
+
+  /* The plaque carries the wordmark, so the heading is for
+     screen readers and search engines only. */
+  .visually-hidden {
+    position: absolute;
+    width: 1px; height: 1px;
+    margin: -1px; padding: 0;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    clip-path: inset(50%);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  /* — Subheader — */
+  .subhead {
+    margin: 0;
+    font-family: var(--display);
+    font-weight: 500;
+    font-size: clamp(1.85rem, 6.4vw, 2.75rem);
+    line-height: 1.1;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    color: var(--gold);
+  }
+
+  /* — Tagline — */
+  .tagline {
+    margin: .95rem 0 0;
+    max-width: 30ch;
+    font-size: clamp(1rem, 2.7vw, 1.15rem);
+    font-weight: 400;
+    line-height: 1.5;
+    color: var(--cream-dim);
+    text-wrap: balance;
+  }
+
+  /* — Hairline divider — */
+  .rule {
+    width: 3.5rem;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    opacity: .5;
+    border: 0;
+    margin: 1.5rem 0 0;
+  }
+
+  /* — Call to action — */
+  .cta {
+    display: inline-block;
+    margin-top: 1.5rem;
+    padding: .85rem 1.85rem;
+    border-radius: 999px;
+    background: var(--gold);
+    color: var(--night);
+    font-family: var(--display);
+    font-weight: 600;
+    font-size: .95rem;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    text-decoration: none;
+    transition: transform .16s ease, background-color .16s ease, box-shadow .16s ease;
+  }
+
+  .cta:hover {
+    background: var(--gold-lift);
+    transform: translateY(-1px);
+    box-shadow: 0 10px 28px rgba(201,169,97,.24);
+  }
+
+  .cta:active { transform: translateY(0); }
+  .cta:focus-visible { outline: 2px solid var(--teal); outline-offset: 3px; }
+
+  /* — Footer — */
+  footer {
+    padding: 1.75rem 1.5rem;
+    text-align: center;
+    font-size: .8rem;
+    color: var(--cream-dim);
+    background: var(--night-2);
+    border-top: 1px solid var(--line);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .cta { transition: none; }
+  }
+</style>
+</head>
+<body>
+  <main>
+    <span class="pill">Coming soon</span>
+
+    <img class="plaque" src="assets/danc-plaque.jpg" width="720" height="720"
+         alt="DANC.DJ — a carved walnut plaque with gold lettering and a teal labyrinth inlay.">
+
+    <h1 class="visually-hidden">DANC.DJ</h1>
+
+    <p class="subhead">Book the Beat</p>
+    <p class="tagline">Where the world&rsquo;s dance and DJ talent come together</p>
+
+    <hr class="rule">
+
+    <a class="cta" href="mailto:info@dancdj.com?subject=DANC.DJ">Get in touch</a>
+  </main>
+
+  <footer>
+    &copy; <span id="y">2026</span> DANC.DJ
+  </footer>
+
+  <script>document.getElementById('y').textContent = new Date().getFullYear();</script>
+</body>
+</html>
